@@ -1,0 +1,21 @@
+{
+  "name": "agent-manager",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n daemon,web -c cyan,magenta \"npm run dev -w @agent-manager/daemon\" \"npm run dev -w @agent-manager/web\"",
+    "build": "npm run build -w @agent-manager/shared && npm run build -w @agent-manager/adapters && npm run build -w @agent-manager/daemon && npm run build -w @agent-manager/web",
+    "test": "npm run test -w @agent-manager/daemon",
+    "start": "npm run start -w @agent-manager/daemon"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
